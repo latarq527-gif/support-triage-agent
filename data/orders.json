@@ -1,0 +1,74 @@
+[
+  {
+    "order_id": "ORD-1001",
+    "customer": "sara",
+    "status": "delivered",
+    "total_usd": 120.0,
+    "days_since_delivery": 5,
+    "items": "wireless keyboard",
+    "damaged": false
+  },
+  {
+    "order_id": "ORD-1002",
+    "customer": "omar",
+    "status": "delivered",
+    "total_usd": 340.0,
+    "days_since_delivery": 3,
+    "items": "standing desk",
+    "damaged": false
+  },
+  {
+    "order_id": "ORD-1003",
+    "customer": "lina",
+    "status": "in_transit",
+    "total_usd": 45.0,
+    "days_since_delivery": null,
+    "items": "phone case",
+    "damaged": false
+  },
+  {
+    "order_id": "ORD-1004",
+    "customer": "youssef",
+    "status": "delivered",
+    "total_usd": 89.0,
+    "days_since_delivery": 20,
+    "items": "coffee grinder",
+    "damaged": true
+  },
+  {
+    "order_id": "ORD-1005",
+    "customer": "mona",
+    "status": "delivered",
+    "total_usd": 15.0,
+    "days_since_delivery": 2,
+    "items": "gift card",
+    "damaged": false
+  },
+  {
+    "order_id": "ORD-1006",
+    "customer": "ali",
+    "status": "delivered",
+    "total_usd": 60.0,
+    "days_since_delivery": 45,
+    "items": "usb hub",
+    "damaged": false
+  },
+  {
+    "order_id": "ORD-1007",
+    "customer": "huda",
+    "status": "in_transit",
+    "total_usd": 210.0,
+    "days_since_delivery": null,
+    "items": "monitor",
+    "damaged": false
+  },
+  {
+    "order_id": "ORD-1008",
+    "customer": "karim",
+    "status": "delivered",
+    "total_usd": 250.0,
+    "days_since_delivery": 10,
+    "items": "printer",
+    "damaged": true
+  }
+]

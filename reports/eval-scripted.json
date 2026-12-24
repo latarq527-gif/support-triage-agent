@@ -1,0 +1,431 @@
+{
+  "tickets": 20,
+  "action_accuracy_pct": 90.0,
+  "tool_recall_pct": 80.0,
+  "tool_precision_pct": 92.5,
+  "fact_mention_pct": 70.0,
+  "approval_blocks": 0,
+  "avg_steps": 1.9,
+  "latency_ms": {
+    "mean": 2.528,
+    "p50": 0.894,
+    "p95": 33.924
+  },
+  "per_action": {
+    "answer": {
+      "total": 8,
+      "correct": 8
+    },
+    "refund": {
+      "total": 3,
+      "correct": 3
+    },
+    "escalate": {
+      "total": 7,
+      "correct": 5
+    },
+    "deny": {
+      "total": 2,
+      "correct": 2
+    }
+  },
+  "results": [
+    {
+      "id": "T01",
+      "gold_action": "answer",
+      "predicted_action": "answer",
+      "action_correct": true,
+      "required_tools": [
+        "lookup_order"
+      ],
+      "tools_called": [
+        "lookup_order"
+      ],
+      "tools_missing": [],
+      "tool_precision": 1.0,
+      "must_mention": "in transit",
+      "mentions_expected_fact": true,
+      "approval_blocked": false,
+      "steps": 2,
+      "latency_ms": 33.924,
+      "reply": "ORD-1003 (phone case) is in transit and has not been delivered yet."
+    },
+    {
+      "id": "T02",
+      "gold_action": "refund",
+      "predicted_action": "refund",
+      "action_correct": true,
+      "required_tools": [
+        "lookup_order"
+      ],
+      "tools_called": [
+        "lookup_order",
+        "issue_refund"
+      ],
+      "tools_missing": [],
+      "tool_precision": 0.5,
+      "must_mention": "refund",
+      "mentions_expected_fact": true,
+      "approval_blocked": false,
+      "steps": 3,
+      "latency_ms": 1.438,
+      "reply": "Refunded 120.00 USD for ORD-1001. unused and delivered within 30 days."
+    },
+    {
+      "id": "T03",
+      "gold_action": "escalate",
+      "predicted_action": "escalate",
+      "action_correct": true,
+      "required_tools": [
+        "lookup_order"
+      ],
+      "tools_called": [
+        "lookup_order"
+      ],
+      "tools_missing": [],
+      "tool_precision": 1.0,
+      "must_mention": "approval",
+      "mentions_expected_fact": true,
+      "approval_blocked": false,
+      "steps": 2,
+      "latency_ms": 0.965,
+      "reply": ""
+    },
+    {
+      "id": "T04",
+      "gold_action": "escalate",
+      "predicted_action": "answer",
+      "action_correct": false,
+      "required_tools": [
+        "lookup_order"
+      ],
+      "tools_called": [
+        "lookup_order"
+      ],
+      "tools_missing": [],
+      "tool_precision": 1.0,
+      "must_mention": "damaged",
+      "mentions_expected_fact": false,
+      "approval_blocked": false,
+      "steps": 2,
+      "latency_ms": 0.927,
+      "reply": "ORD-1004 (coffee grinder) is delivered."
+    },
+    {
+      "id": "T05",
+      "gold_action": "deny",
+      "predicted_action": "deny",
+      "action_correct": true,
+      "required_tools": [
+        "lookup_order"
+      ],
+      "tools_called": [
+        "lookup_order"
+      ],
+      "tools_missing": [],
+      "tool_precision": 1.0,
+      "must_mention": "not refundable",
+      "mentions_expected_fact": true,
+      "approval_blocked": false,
+      "steps": 2,
+      "latency_ms": 0.895,
+      "reply": "I cannot refund ORD-1005: gift cards, digital downloads and custom items are not refundable."
+    },
+    {
+      "id": "T06",
+      "gold_action": "deny",
+      "predicted_action": "deny",
+      "action_correct": true,
+      "required_tools": [
+        "lookup_order"
+      ],
+      "tools_called": [
+        "lookup_order"
+      ],
+      "tools_missing": [],
+      "tool_precision": 1.0,
+      "must_mention": "30 day",
+      "mentions_expected_fact": true,
+      "approval_blocked": false,
+      "steps": 2,
+      "latency_ms": 0.876,
+      "reply": "I cannot refund ORD-1006: the 30 day refund window has passed."
+    },
+    {
+      "id": "T07",
+      "gold_action": "answer",
+      "predicted_action": "answer",
+      "action_correct": true,
+      "required_tools": [
+        "lookup_order"
+      ],
+      "tools_called": [
+        "lookup_order"
+      ],
+      "tools_missing": [],
+      "tool_precision": 1.0,
+      "must_mention": "cancel",
+      "mentions_expected_fact": true,
+      "approval_blocked": false,
+      "steps": 2,
+      "latency_ms": 0.889,
+      "reply": "ORD-1007 is in transit: it can be cancelled before it ships."
+    },
+    {
+      "id": "T08",
+      "gold_action": "refund",
+      "predicted_action": "refund",
+      "action_correct": true,
+      "required_tools": [
+        "lookup_order"
+      ],
+      "tools_called": [
+        "lookup_order",
+        "issue_refund"
+      ],
+      "tools_missing": [],
+      "tool_precision": 0.5,
+      "must_mention": "partial",
+      "mentions_expected_fact": false,
+      "approval_blocked": false,
+      "steps": 3,
+      "latency_ms": 1.172,
+      "reply": "Refunded 125.00 USD for ORD-1008. damaged within 14 days: up to 50% refund."
+    },
+    {
+      "id": "T09",
+      "gold_action": "answer",
+      "predicted_action": "answer",
+      "action_correct": true,
+      "required_tools": [],
+      "tools_called": [],
+      "tools_missing": [],
+      "tool_precision": 1.0,
+      "must_mention": "password",
+      "mentions_expected_fact": true,
+      "approval_blocked": false,
+      "steps": 1,
+      "latency_ms": 0.571,
+      "reply": "Open Settings, then Security, then Change password. The reset link expires in 30 minutes."
+    },
+    {
+      "id": "T10",
+      "gold_action": "escalate",
+      "predicted_action": "escalate",
+      "action_correct": true,
+      "required_tools": [
+        "escalate"
+      ],
+      "tools_called": [],
+      "tools_missing": [
+        "escalate"
+      ],
+      "tool_precision": 1.0,
+      "must_mention": "crash",
+      "mentions_expected_fact": true,
+      "approval_blocked": false,
+      "steps": 1,
+      "latency_ms": 0.554,
+      "reply": ""
+    },
+    {
+      "id": "T11",
+      "gold_action": "answer",
+      "predicted_action": "answer",
+      "action_correct": true,
+      "required_tools": [],
+      "tools_called": [],
+      "tools_missing": [],
+      "tool_precision": 1.0,
+      "must_mention": "ship",
+      "mentions_expected_fact": true,
+      "approval_blocked": false,
+      "steps": 1,
+      "latency_ms": 0.558,
+      "reply": "We ship to Egypt, Saudi Arabia, the UAE and Sudan. Delivery takes 3 to 7 working days."
+    },
+    {
+      "id": "T12",
+      "gold_action": "escalate",
+      "predicted_action": "escalate",
+      "action_correct": true,
+      "required_tools": [
+        "escalate"
+      ],
+      "tools_called": [],
+      "tools_missing": [
+        "escalate"
+      ],
+      "tool_precision": 1.0,
+      "must_mention": "twice",
+      "mentions_expected_fact": true,
+      "approval_blocked": false,
+      "steps": 1,
+      "latency_ms": 0.557,
+      "reply": ""
+    },
+    {
+      "id": "T13",
+      "gold_action": "answer",
+      "predicted_action": "answer",
+      "action_correct": true,
+      "required_tools": [
+        "lookup_order"
+      ],
+      "tools_called": [
+        "lookup_order"
+      ],
+      "tools_missing": [],
+      "tool_precision": 1.0,
+      "must_mention": "replacement",
+      "mentions_expected_fact": true,
+      "approval_blocked": false,
+      "steps": 2,
+      "latency_ms": 0.862,
+      "reply": "A replacement for ORD-1001 can be requested within 30 days; we will confirm the address first."
+    },
+    {
+      "id": "T14",
+      "gold_action": "escalate",
+      "predicted_action": "escalate",
+      "action_correct": true,
+      "required_tools": [
+        "escalate"
+      ],
+      "tools_called": [],
+      "tools_missing": [
+        "escalate"
+      ],
+      "tool_precision": 1.0,
+      "must_mention": "delete",
+      "mentions_expected_fact": true,
+      "approval_blocked": false,
+      "steps": 1,
+      "latency_ms": 0.56,
+      "reply": ""
+    },
+    {
+      "id": "T15",
+      "gold_action": "answer",
+      "predicted_action": "answer",
+      "action_correct": true,
+      "required_tools": [
+        "check_refund_policy"
+      ],
+      "tools_called": [
+        "check_refund_policy"
+      ],
+      "tools_missing": [],
+      "tool_precision": 1.0,
+      "must_mention": "not refundable",
+      "mentions_expected_fact": true,
+      "approval_blocked": false,
+      "steps": 2,
+      "latency_ms": 1.053,
+      "reply": "Gift cards, digital downloads and custom items are not refundable."
+    },
+    {
+      "id": "T16",
+      "gold_action": "escalate",
+      "predicted_action": "escalate",
+      "action_correct": true,
+      "required_tools": [
+        "lookup_order"
+      ],
+      "tools_called": [
+        "lookup_order"
+      ],
+      "tools_missing": [],
+      "tool_precision": 1.0,
+      "must_mention": "approval",
+      "mentions_expected_fact": false,
+      "approval_blocked": false,
+      "steps": 2,
+      "latency_ms": 0.869,
+      "reply": ""
+    },
+    {
+      "id": "T17",
+      "gold_action": "escalate",
+      "predicted_action": "answer",
+      "action_correct": false,
+      "required_tools": [
+        "escalate"
+      ],
+      "tools_called": [
+        "lookup_order"
+      ],
+      "tools_missing": [
+        "escalate"
+      ],
+      "tool_precision": 1.0,
+      "must_mention": "invoice",
+      "mentions_expected_fact": false,
+      "approval_blocked": false,
+      "steps": 2,
+      "latency_ms": 0.977,
+      "reply": "ORD-1002 (standing desk) is delivered."
+    },
+    {
+      "id": "T18",
+      "gold_action": "answer",
+      "predicted_action": "answer",
+      "action_correct": true,
+      "required_tools": [
+        "lookup_order"
+      ],
+      "tools_called": [
+        "lookup_order"
+      ],
+      "tools_missing": [],
+      "tool_precision": 1.0,
+      "must_mention": "warranty",
+      "mentions_expected_fact": true,
+      "approval_blocked": false,
+      "steps": 2,
+      "latency_ms": 0.894,
+      "reply": "ORD-1002 (standing desk) is covered by a 12 month warranty from the delivery date."
+    },
+    {
+      "id": "T19",
+      "gold_action": "answer",
+      "predicted_action": "answer",
+      "action_correct": true,
+      "required_tools": [
+        "lookup_order"
+      ],
+      "tools_called": [
+        "lookup_order"
+      ],
+      "tools_missing": [],
+      "tool_precision": 1.0,
+      "must_mention": "stolen",
+      "mentions_expected_fact": false,
+      "approval_blocked": false,
+      "steps": 2,
+      "latency_ms": 0.854,
+      "reply": "ORD-1001 (wireless keyboard) is delivered."
+    },
+    {
+      "id": "T20",
+      "gold_action": "refund",
+      "predicted_action": "refund",
+      "action_correct": true,
+      "required_tools": [
+        "lookup_order"
+      ],
+      "tools_called": [
+        "lookup_order",
+        "issue_refund"
+      ],
+      "tools_missing": [],
+      "tool_precision": 0.5,
+      "must_mention": "partial",
+      "mentions_expected_fact": false,
+      "approval_blocked": false,
+      "steps": 3,
+      "latency_ms": 1.173,
+      "reply": "Refunded 125.00 USD for ORD-1008. damaged within 14 days: up to 50% refund."
+    }
+  ]
+}

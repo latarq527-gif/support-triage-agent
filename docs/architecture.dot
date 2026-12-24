@@ -1,0 +1,30 @@
+digraph agent {
+  rankdir=LR;
+  graph [fontname="Helvetica", bgcolor="white", pad="0.3", nodesep="0.4", ranksep="0.55"];
+  node  [fontname="Helvetica", shape=box, style="rounded,filled", fillcolor="#f7f9fc", color="#8a94a6", penwidth=1.2, fontsize=11];
+  edge  [fontname="Helvetica", color="#8a94a6", arrowsize=0.7, fontsize=9];
+
+  ticket [label="Ticket", fillcolor="#e8f0fe"];
+
+  subgraph cluster_graph {
+    label="LangGraph state machine";
+    fontsize=12; color="#5b6b8c"; style="rounded,dashed";
+    plan    [label="plan\nmodel picks one action"];
+    act     [label="act\nrun a tool, record observation"];
+    approval[label="approval\nhuman-in-the-loop > 200 USD"];
+    final   [label="finalize\noutcome + trace"];
+  }
+
+  tools  [label="Tools\nlookup_order | check_refund_policy\nissue_refund | escalate", fillcolor="#eef7ee"];
+  policy [label="Refund policy engine\n(deterministic rules)", fillcolor="#eef7ee"];
+  eval   [label="Evaluation\n20 tickets, gold labels", fillcolor="#f2eefb"];
+  report [label="Report + CI gate\naccuracy >= 80%", fillcolor="#f2eefb"];
+
+  ticket -> plan;
+  plan -> act -> plan;
+  plan -> approval -> final;
+  plan -> final;
+  act -> tools -> policy;
+  eval -> plan [style=dotted, label="drives"];
+  final -> report;
+}
