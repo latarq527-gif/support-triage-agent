@@ -48,7 +48,7 @@ plan --> act --> plan ...        the model picks one action per step
 | Tool precision (calls that were useful) | 92.5% |
 | Expected fact present in the reply | 70.0% |
 | Average steps per ticket | 1.9 |
-| Latency p50 / p95 | 0.9 ms / 29.3 ms |
+| Latency p50 / p95 | 0.9 ms / 33.9 ms |
 
 Per gold action: answer 8/8, refund 3/3, escalate 5/7, deny 2/2.
 
@@ -59,10 +59,16 @@ The failures are the interesting part, and they are in the report:
   label expects an escalation: a genuine disagreement about what to do when no
   policy path matches.
 - `T08`, `T20` - the partial refund is issued correctly, but the reply does not use
-  the word the label looks for, so fact coverage counts a miss. That is the cost of
-  string-based scoring, and why the roadmap has a judged sample.
-- `T16`, `T17` - escalated for the right reason, but the escalation record does not
-  repeat the customer's words, so the fact check fails.
+  the word the label looks for ("partial"; it says "up to 50% refund"), so fact
+  coverage counts a miss. That is the cost of string-based scoring, and why the
+  roadmap has a judged sample.
+- `T16` - escalated for the right reason, but the reply is empty, so the word the
+  label looks for ("approval") never appears.
+- `T17` - the customer asks for an invoice with a company VAT number; the agent
+  answers with the delivery status instead of escalating, so the action is wrong and
+  the fact ("invoice") is missing.
+- `T19` - answered, and the action is right, but the reply ("is delivered") does not
+  use the word the label looks for ("stolen"), so fact coverage counts a miss.
 
 ## Guardrails, proven by tests
 
