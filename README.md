@@ -50,7 +50,7 @@ plan --> act --> plan ...        the model picks one action per step
 | Average steps per ticket | 1.9 |
 | Latency p50 / p95 | 0.9 ms / 29.3 ms |
 
-Per gold action: answer 3/7, refund 3/4, escalate 6/7, deny 2/2.
+Per gold action: answer 8/8, refund 3/3, escalate 5/7, deny 2/2.
 
 The failures are the interesting part, and they are in the report:
 
